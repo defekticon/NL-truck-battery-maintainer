@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Truck Battery Maintainer Wiring</title>
+<meta name="claude:search" content="A wiring schematic for keeping a pickup's starting batteries charged from a truck camper's lithium bank and solar, using a second DC-DC charger wired in reverse with a normally-closed relay interlock. Shows fuses, wire gauges, a parts list, operating states and a step-by-step install and test checklist, styled like an electrical drawing sheet.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;600;700&family=Barlow+Condensed:wght@600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a clean shop drawing — calm, exact, nothing decorative
+   IDEA: an electrical drawing sheet with a title block, like a wiring diagram in a service manual
+   PICTURE: the full schematic, truck → plug → camper, new wiring bold, factory wiring dashed
+   COLOUR and TYPE: white sheet, ink, wire colours red / blue / orange; Barlow + Barlow Condensed
+   LAYOUT: title block, schematic full width, then states, parts, install steps */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#12161b);--ink:light-dark(#15191e,#e6e9ec);--mut:light-dark(#5b6570,#9aa4ae);--line:light-dark(#d5dae0,#2c333b);--panel:light-dark(#f4f6f8,#1b2128);--new:light-dark(#fff6e6,#2a2214);--pos:#d23a2f;--ign:#2f6fd6;--en:#e08a00}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Barlow,system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:"Barlow Condensed",Barlow,sans-serif;line-height:1.05;text-wrap:balance;margin:0 0 .4em}
+h1{font-size:clamp(32px,5vw,46px)}h2{font-size:28px;margin-top:0}
+.band{padding:clamp(24px,4vw,52px) max(5vw,16px);max-width:1240px;margin:0 auto}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}th{font-weight:700;background:var(--panel)}
+.nw{white-space:nowrap}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;font-weight:600}.stack td:empty{display:none}}
+@media print{.band{padding:12px}body{font-size:12px}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<style>
+.tb{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px 32px;align-items:end;border-bottom:3px solid var(--ink);padding-bottom:16px}
+.tb p{margin:0;color:var(--mut);max-width:70ch}
+.meta{display:grid;grid-template-columns:auto auto;gap:2px 14px;font-size:14px}.meta b{font-weight:600}.meta span{color:var(--mut)}
+@media(max-width:700px){.tb{grid-template-columns:1fr}}
+</style>
+<header class="band">
+  <div class="tb">
+    <div>
+      <h1>Truck battery maintainer from camper solar</h1>
+      <p>A Victron Orion-Tr Smart 12/12-18 isolated DC-DC charger, wired in reverse, keeps the F350's two starting batteries topped up from the camper's lithium bank. A normally-closed relay on the truck's ignition signal turns it off whenever the engine is running, so it never fights the factory charger.</p>
+    </div>
+    <div class="meta">
+      <span>Truck</span><b>2011 F350 6.7 diesel, 2 batteries</b>
+      <span>Camper</span><b>Northern Lite 9-6, 900 Ah lithium</b>
+      <span>Link</span><b>Marinco 3-pin cord set</b>
+      <span>New charger</span><b>Victron Orion-Tr Smart 12/12-18</b>
+    </div>
+  </div>
+</header>
+
+<style>
+.sheet{border:1px solid var(--line);border-radius:10px;background:var(--bg);padding:8px}
+.sheet svg{display:block;width:100%;min-width:900px;height:auto;color:var(--ink)}
+.zone{fill:none;stroke:var(--line);stroke-width:1.5}
+.bx{fill:var(--panel);stroke:currentColor;stroke-width:1.6}
+.bxn{fill:var(--new);stroke:var(--en);stroke-width:2.4}
+.fz{fill:var(--bg);stroke:currentColor;stroke-width:1.6}
+.w{fill:none;stroke-linecap:round;stroke-linejoin:round}
+.ex{stroke-width:2.6;stroke-dasharray:8 6}.nu{stroke-width:3.6}
+.pos{stroke:var(--pos)}.neg{stroke:currentColor}.ign{stroke:var(--ign)}.en{stroke:var(--en)}
+.t{fill:currentColor;font:600 13px Barlow,sans-serif}.tl{fill:currentColor;font:700 15px "Barlow Condensed",Barlow,sans-serif}
+.s{fill:var(--mut);font:400 11.5px Barlow,sans-serif}.k{fill:currentColor;font:700 12px Barlow,sans-serif}
+.dot{fill:currentColor}.pin{fill:var(--bg);stroke:currentColor;stroke-width:2}
+.legend{display:flex;flex-wrap:wrap;gap:10px 24px;margin:14px 0 0;padding:0;list-style:none;font-size:14px}
+.legend li{display:flex;align-items:center;gap:8px}.legend svg{width:44px;height:12px;flex:none}
+figcaption{color:var(--mut);font-size:14px;margin-top:10px}
+</style>
+<section class="band" style="padding-top:8px">
+<figure style="margin:0">
+<div class="sheet scroll">
+<svg viewBox="0 0 1200 780" role="img" aria-label="Schematic: truck batteries feed the Marinco plug pin 2 through a 60 amp breaker; in the camper, pin 2 feeds the factory DC-DC charger, and a new reverse DC-DC charger takes power from the lithium bank through fuse F1 and sends it back to pin 2 through fuse F2. Its remote H pin comes from the lithium bank through fuse F3, switch SW1 and the normally-closed contact of relay K1, whose coil is driven by the truck ignition signal on pin 3.">
+  <!-- zones -->
+  <rect class="zone" x="20" y="70" width="320" height="680" rx="10"/>
+  <text class="tl" x="38" y="98">Truck (2011 F350)</text>
+  <rect class="zone" x="470" y="70" width="710" height="680" rx="10"/>
+  <text class="tl" x="488" y="98">Camper (Northern Lite 9-6)</text>
+
+  <!-- ===== TRUCK ===== -->
+  <rect class="bx" x="80" y="120" width="140" height="120" rx="6"/>
+  <text class="t" x="150" y="172" text-anchor="middle">Starting batteries</text>
+  <text class="s" x="150" y="190" text-anchor="middle">2 × factory, in parallel</text>
+  <text class="k" x="226" y="140">+</text><text class="k" x="66" y="210">−</text>
+  <!-- + to 60A breaker to pin 2 -->
+  <path class="w ex pos" d="M220 145 H240"/>
+  <rect class="fz" x="240" y="133" width="60" height="24" rx="4"/>
+  <text class="k" x="270" y="150" text-anchor="middle">60A</text>
+  <text class="s" x="270" y="124" text-anchor="middle">breaker ≤ 12 in.</text>
+  <path class="w ex pos" d="M300 145 H320 V300 H400"/>
+  <text class="s" x="326" y="230">6 AWG</text>
+  <!-- − to pin 1 -->
+  <path class="w ex neg" d="M80 215 H50 V680 H400"/>
+  <text class="s" x="230" y="672" text-anchor="middle">6 AWG</text>
+  <!-- ignition -->
+  <rect class="bx" x="90" y="497" width="160" height="46" rx="6"/>
+  <text class="t" x="170" y="516" text-anchor="middle">Ignition-switched 12V</text>
+  <text class="s" x="170" y="533" text-anchor="middle">RUN / START only</text>
+  <path class="w ex ign" d="M250 520 H400"/>
+  <text class="s" x="325" y="512" text-anchor="middle">16 AWG</text>
+
+  <!-- ===== PLUG ===== -->
+  <rect class="bx" x="360" y="250" width="80" height="480" rx="8"/>
+  <text class="tl" x="400" y="236" text-anchor="middle">Marinco plug</text>
+
+  <!-- ===== CAMPER: factory ===== -->
+  <!-- pin 2 to factory DC-DC -->
+  <path class="w ex pos" d="M400 300 H620"/>
+  <rect class="bx" x="620" y="262" width="180" height="76" rx="6"/>
+  <text class="t" x="710" y="294" text-anchor="middle">Factory Dometic DCC1212-40</text>
+  <text class="s" x="710" y="312" text-anchor="middle">existing · truck → camper</text>
+  <text class="s" x="652" y="332" text-anchor="middle">I1</text><text class="s" x="770" y="332" text-anchor="middle">−</text>
+  <path class="w ex pos" d="M800 300 H836"/>
+  <rect class="fz" x="836" y="288" width="52" height="24" rx="4"/>
+  <text class="k" x="862" y="305" text-anchor="middle">40A</text>
+  <text class="s" x="862" y="280" text-anchor="middle">DC Chrg</text>
+  <path class="w ex pos" d="M888 300 H1010"/>
+  <path class="w ex neg" d="M770 338 V350"/>
+  <text class="s" x="770" y="366" text-anchor="middle">to − bus</text>
+  <!-- factory ignition from node B, hops over F2 riser -->
+  <path class="w ex ign" d="M400 520 H500 V360 H512 A8 8 0 0 1 528 360 H652 V338"/>
+  <!-- lithium -->
+  <rect class="bx" x="1010" y="262" width="150" height="200" rx="6"/>
+  <text class="t" x="1085" y="344" text-anchor="middle">Lithium + bus</text>
+  <text class="s" x="1085" y="362" text-anchor="middle">batteries 1–3, 900 Ah</text>
+  <text class="s" x="1085" y="378" text-anchor="middle">after 150A fuse</text>
+  <text class="s" x="1085" y="394" text-anchor="middle">and disconnect</text>
+  <text class="k" x="1018" y="292">+</text><text class="k" x="1097" y="454">−</text>
+  <!-- − bus -->
+  <path class="w ex neg" d="M400 680 H1085 V462"/>
+  <text class="s" x="930" y="700" text-anchor="middle">camper − bus (factory)</text>
+
+  <!-- ===== CAMPER: NEW ===== -->
+  <!-- F2 tee from node A -->
+  <path class="w nu pos" d="M520 300 V410 H545"/>
+  <rect class="fz" x="545" y="400" width="50" height="20" rx="4"/>
+  <text class="k" x="570" y="415" text-anchor="middle">30A</text>
+  <text class="k" x="570" y="392" text-anchor="middle">F2</text>
+  <text class="s" x="570" y="436" text-anchor="middle">12 AWG</text>
+  <path class="w nu pos" d="M595 410 H620"/>
+  <!-- new charger -->
+  <rect class="bxn" x="620" y="385" width="180" height="100" rx="6"/>
+  <text class="t" x="710" y="427" text-anchor="middle">NEW Victron Orion-Tr Smart</text>
+  <text class="s" x="710" y="445" text-anchor="middle">12/12-18 isolated · camper → truck</text>
+  <text class="s" x="628" y="402">out +</text><text class="s" x="792" y="402" text-anchor="end">in +</text>
+  <text class="s" x="660" y="478" text-anchor="middle">H pin</text><text class="s" x="772" y="478" text-anchor="middle">− in &amp; out</text>
+  <!-- F1 from lithium + -->
+  <path class="w nu pos" d="M800 410 H830"/>
+  <rect class="fz" x="830" y="400" width="50" height="20" rx="4"/>
+  <text class="k" x="855" y="415" text-anchor="middle">30A</text>
+  <text class="k" x="855" y="392" text-anchor="middle">F1</text>
+  <text class="s" x="855" y="436" text-anchor="middle">12 AWG</text>
+  <path class="w nu pos" d="M880 410 H940 V300"/>
+  <!-- charger − -->
+  <path class="w nu neg" d="M780 485 V680"/>
+  <!-- relay -->
+  <rect class="bx" x="560" y="560" width="150" height="80" rx="6"/>
+  <text class="t" x="642" y="602" text-anchor="middle">Relay K1</text>
+  <text class="s" x="642" y="618" text-anchor="middle">12V SPDT, 5-pin</text>
+  <text class="s" x="568" y="584">86</text><text class="s" x="568" y="624">85</text>
+  <text class="s" x="702" y="594" text-anchor="end">30</text><text class="s" x="668" y="575">87a</text>
+  <!-- 87a NC to enable -->
+  <path class="w nu en" d="M660 485 V560"/>
+  <text class="s" x="668" y="530">87a (NC) · 18 AWG</text>
+  <!-- coil from node B -->
+  <path class="w nu ign" d="M500 520 V580 H560"/>
+  <path class="w nu neg" d="M560 620 H530 V680"/>
+  <!-- 30 ← SW1 ← F3 ← lithium +, hop over charger − -->
+  <path class="w nu en" d="M710 600 H772 A8 8 0 0 1 788 600 H820"/>
+  <circle class="pin" cx="820" cy="600" r="3.5"/><circle class="pin" cx="866" cy="600" r="3.5"/>
+  <path class="w nu en" d="M822 598 L862 582"/>
+  <text class="k" x="843" y="572" text-anchor="middle">SW1</text>
+  <text class="s" x="843" y="622" text-anchor="middle">on / off</text>
+  <path class="w nu en" d="M870 600 H890"/>
+  <rect class="fz" x="890" y="590" width="40" height="20" rx="4"/>
+  <text class="k" x="910" y="605" text-anchor="middle">3A</text>
+  <text class="k" x="910" y="582" text-anchor="middle">F3</text>
+  <path class="w nu en" d="M930 600 H970 V300"/>
+
+  <!-- nodes and pins -->
+  <circle class="dot" cx="520" cy="300" r="5"/><text class="k" x="512" y="290" text-anchor="end">A</text>
+  <circle class="dot" cx="500" cy="520" r="5"/><text class="k" x="492" y="512" text-anchor="end">B</text>
+  <circle class="dot" cx="940" cy="300" r="5"/><circle class="dot" cx="970" cy="300" r="5"/>
+  <circle class="dot" cx="780" cy="680" r="5"/><circle class="dot" cx="530" cy="680" r="5"/>
+  <circle class="pin" cx="400" cy="300" r="11"/><text class="k" x="400" y="304" text-anchor="middle">2</text>
+  <circle class="pin" cx="400" cy="520" r="11"/><text class="k" x="400" y="524" text-anchor="middle">3</text>
+  <circle class="pin" cx="400" cy="680" r="11"/><text class="k" x="400" y="684" text-anchor="middle">1</text>
+  <text class="s" x="400" y="326" text-anchor="middle">+ 12V</text>
+  <text class="s" x="400" y="546" text-anchor="middle">ignition</text>
+  <text class="s" x="400" y="706" text-anchor="middle">ground</text>
+</svg>
+</div>
+<ul class="legend">
+  <li><svg viewBox="0 0 44 12"><line x1="2" y1="6" x2="42" y2="6" stroke="#d23a2f" stroke-width="3.6"/></svg>Positive (new)</li>
+  <li><svg viewBox="0 0 44 12"><line x1="2" y1="6" x2="42" y2="6" stroke="#d23a2f" stroke-width="2.6" stroke-dasharray="8 6"/></svg>Positive (factory / Northern Lite)</li>
+  <li><svg viewBox="0 0 44 12"><line x1="2" y1="6" x2="42" y2="6" stroke="currentColor" stroke-width="3.6"/></svg>Negative</li>
+  <li><svg viewBox="0 0 44 12"><line x1="2" y1="6" x2="42" y2="6" stroke="#2f6fd6" stroke-width="3.6"/></svg>Ignition signal</li>
+  <li><svg viewBox="0 0 44 12"><line x1="2" y1="6" x2="42" y2="6" stroke="#e08a00" stroke-width="3.6"/></svg>Enable circuit</li>
+</ul>
+<figcaption>Dashed lines are already in place from the factory and the Northern Lite cord-set install. Solid lines are what you add. A dot is a connection; a hop is a wire crossing with no connection. Node A is a tap on the pin 2 positive line inside the camper, upstream of the factory charger; node B is a tap on the pin 3 ignition line.</figcaption>
+</figure>
+</section>
+
+<style>
+.verdict{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 14px;align-items:start;max-width:78ch;margin:0 0 18px}
+.ok{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:#1f8a4c;color:#fff;font-weight:700}
+.src{color:var(--mut);font-size:14px}.src a{color:inherit}
+</style>
+<section class="band" id="compat">
+<h2>Orion settings in VictronConnect</h2>
+<div class="verdict"><span class="ok">✓</span><p style="margin:0">The Orion is set up entirely in the VictronConnect app over Bluetooth. Its input here is the lithium bank and its output is the truck's AGM batteries. Set it as a charger and let relay K1 and the input lock-out decide when it runs.</p></div>
+<div class="scroll">
+<table class="stack">
+<thead><tr><th>Setting</th><th>Set to</th><th>Why</th></tr></thead>
+<tbody>
+<tr><td><b>Function</b></td><td>Charger</td><td>Runs the three-stage charge into the truck batteries.</td></tr>
+<tr><td><b>Battery preset</b></td><td>AGM, or user-defined from the battery label</td><td>Typical AGM: about 14.4V absorption, 13.5–13.8V float.</td></tr>
+<tr><td><b>Engine shutdown detection</b></td><td>Off</td><td>The input is the lithium bank, not an alternator. K1 on the H pin handles engine on and off.</td></tr>
+<tr><td><b>Input voltage lock-out</b></td><td>Lock-out 12.9V, restart 13.5V</td><td>Stops before the lithium bank runs low and restarts once it's recharging. Victron recommends at least 0.5V between the two.</td></tr>
+<tr><td><b>Solar-only option</b></td><td>Lock-out 13.2V, restart 13.7V</td><td>A resting lithium bank sits below 13.7V, so the Orion mostly runs only while the solar is charging. Nothing drains overnight.</td></tr>
+<tr><td><b>Remote on/off</b></td><td>Remove the L–H wire bridge; +12V to H turns it on</td><td>Victron's wiring option (b): a switch from the input battery + to the H pin. Here that switch is K1's 87a contact.</td></tr>
+</tbody>
+</table>
+</div>
+<p class="src">Sources: <a href="https://www.victronenergy.com/media/pg/Orion-Tr_Smart_DC-DC_Charger_-_Isolated/en/installation.html">Orion-Tr Smart isolated manual, installation</a> and <a href="https://www.victronenergy.com/media/pg/Orion-Tr_Smart_DC-DC_Charger_-_Isolated/en/victronconnect---orion-smart-dc-dc-charger.html">VictronConnect settings</a>.</p>
+</section>
+
+<style>
+.photo{display:grid;grid-template-columns:minmax(0,520px) minmax(0,1fr);gap:28px;align-items:start}
+.pic{position:relative;border-radius:10px;overflow:hidden;border:1px solid var(--line)}
+.pic img{display:block;width:100%;height:auto}
+.mk{position:absolute;transform:translate(-50%,-50%);width:28px;height:28px;border-radius:50%;background:var(--en);color:#111;font:700 14px Barlow,sans-serif;display:grid;place-items:center;border:2px solid #fff;box-shadow:0 1px 4px rgba(0,0,0,.5)}
+.mk.n{background:#1f8a4c;color:#fff}
+ol.keys{margin:0;padding:0;list-style:none;counter-reset:k}
+ol.keys li{display:grid;grid-template-columns:30px minmax(0,1fr);gap:10px;padding:8px 0;border-bottom:1px solid var(--line)}
+ol.keys li span{width:24px;height:24px;border-radius:50%;background:var(--en);color:#111;font-weight:700;font-size:13px;display:grid;place-items:center}
+ol.keys li span.n{background:#1f8a4c;color:#fff}
+@media(max-width:820px){.photo{grid-template-columns:1fr}}
+</style>
+<section class="band" id="photo">
+<h2>In your camper's electrical bay</h2>
+<div class="photo">
+  <div class="pic">
+    <img src="panel.jpg" alt="The camper's electrical bay: Dometic solar controller top left, breaker strip in the middle, positive bus top right, silver Dometic DC-DC charger left, main fuse right, battery compartment below the shelf." width="1250" height="1666">
+    <span class="mk" style="left:34%;top:19%">1</span>
+    <span class="mk" style="left:52%;top:24%">2</span>
+    <span class="mk" style="left:71%;top:27%">3</span>
+    <span class="mk" style="left:33%;top:51%">4</span>
+    <span class="mk" style="left:66%;top:49%">5</span>
+    <span class="mk" style="left:27%;top:70%">6</span>
+    <span class="mk n" style="left:40%;top:83%">7</span>
+  </div>
+  <ol class="keys">
+    <li><span>1</span><div><b>Dometic 40A solar controller.</b> Charges the lithium bank from the 600 W array; it's the "Solar 40A" breaker.</div></li>
+    <li><span>2</span><div><b>Breaker strip.</b> The label reads thermostat relay, DC panel 30A, 7-way 30A, jacks 40A, solar 40A, and <b>DC Chrg 40A</b>, which is the factory charger's output.</div></li>
+    <li><span>3</span><div><b>Positive bus</b> (feed cable tagged "battery"). F1 and F3 can land here, on the lithium side of the disconnect.</div></li>
+    <li><span>4</span><div><b>Factory DC-DC: Dometic DCC1212-40.</b> Its input is the Marinco cord (pins 1–3). Its blue LED is the one to watch in the parked test.</div></li>
+    <li><span>5</span><div><b>Main inverter/battery fuse.</b> Northern Lite's drawing lists a 150A fuse.</div></li>
+    <li><span>6</span><div><b>Leads tagged "DC charge"</b> heading down, likely the Marinco cord's run to the factory charger's input. Confirm with a meter. Node A, the F2 tap on the pin 2 positive, goes on this run.</div></li>
+    <li><span class="n">7</span><div><b>Possible spot for the new charger and K1.</b> Only if this panel isn't a removable battery-access cover. Mount the Orion with its terminals facing down and leave air space around it.</div></li>
+  </ol>
+</div>
+<p class="src">Labels 5–7 are read from the photo and Northern Lite's drawing, not traced. Check them with a meter before you cut into anything.</p>
+</section>
+
+<section class="band" id="system">
+<h2>Where it ties into Northern Lite's system</h2>
+<figure style="margin:0">
+<div class="sheet scroll">
+<svg viewBox="0 0 1000 470" role="img" aria-label="Simplified block diagram: batteries 1 to 3 feed a 150 amp fuse, then the battery disconnect, then the positive bus. The bus feeds the solar controller, inverter, factory DC-DC through the DC Chrg 40 amp breaker, jacks, 7-way and DC panel. The new parts, F1 to the new Orion-Tr Smart and F3 to SW1 and relay K1, also tap the positive bus.">
+  <rect class="bx" x="20" y="185" width="150" height="80" rx="6"/>
+  <text class="t" x="95" y="220" text-anchor="middle">Batteries 1–3</text>
+  <text class="s" x="95" y="238" text-anchor="middle">900 Ah lithium</text>
+  <path class="w ex pos" d="M170 225 H200"/>
+  <rect class="fz" x="200" y="213" width="60" height="24" rx="4"/><text class="k" x="230" y="230" text-anchor="middle">150A</text>
+  <path class="w ex pos" d="M260 225 H290"/>
+  <rect class="bx" x="290" y="200" width="110" height="50" rx="6"/>
+  <text class="t" x="345" y="222" text-anchor="middle">Battery</text><text class="t" x="345" y="238" text-anchor="middle">disconnect</text>
+  <path class="w ex pos" d="M400 225 H432"/>
+  <rect x="432" y="40" width="16" height="400" rx="3" fill="#d23a2f"/>
+  <text class="tl" x="440" y="30" text-anchor="middle">+ bus</text>
+  <g id="rows"></g>
+  <!-- rows -->
+  <path class="w ex pos" d="M448 60 H480"/><rect class="fz" x="480" y="48" width="80" height="24" rx="4"/><text class="k" x="520" y="65" text-anchor="middle">Solar 40A</text><path class="w ex pos" d="M560 60 H600"/><rect class="bx" x="600" y="42" width="200" height="36" rx="6"/><text class="t" x="700" y="65" text-anchor="middle">Solar controller · 600 W</text>
+  <path class="w ex pos" d="M448 110 H600"/><text class="s" x="520" y="102" text-anchor="middle">main fuse</text><rect class="bx" x="600" y="92" width="200" height="36" rx="6"/><text class="t" x="700" y="115" text-anchor="middle">Inverter / charger</text>
+  <path class="w ex pos" d="M448 160 H480"/><rect class="fz" x="480" y="148" width="80" height="24" rx="4"/><text class="k" x="520" y="165" text-anchor="middle">DC Chrg 40A</text><path class="w ex pos" d="M560 160 H600"/><rect class="bx" x="600" y="142" width="200" height="36" rx="6"/><text class="t" x="700" y="165" text-anchor="middle">Factory DCC1212-40</text>
+  <path class="w ex pos" d="M800 160 H840"/><rect class="bx" x="840" y="142" width="140" height="36" rx="6"/><text class="t" x="910" y="165" text-anchor="middle">Marinco pins 1–3</text>
+  <path class="w ex pos" d="M448 210 H480"/><rect class="fz" x="480" y="198" width="80" height="24" rx="4"/><text class="k" x="520" y="215" text-anchor="middle">Jacks 40A</text><path class="w ex pos" d="M560 210 H600"/><rect class="bx" x="600" y="192" width="200" height="36" rx="6"/><text class="t" x="700" y="215" text-anchor="middle">Jacks</text>
+  <path class="w ex pos" d="M448 260 H480"/><rect class="fz" x="480" y="248" width="80" height="24" rx="4"/><text class="k" x="520" y="265" text-anchor="middle">7-Way 30A</text><path class="w ex pos" d="M560 260 H600"/><rect class="bx" x="600" y="242" width="200" height="36" rx="6"/><text class="t" x="700" y="265" text-anchor="middle">7-way</text>
+  <path class="w ex pos" d="M448 310 H480"/><rect class="fz" x="480" y="298" width="80" height="24" rx="4"/><text class="k" x="520" y="315" text-anchor="middle">DC Panel 30A</text><path class="w ex pos" d="M560 310 H600"/><rect class="bx" x="600" y="292" width="200" height="36" rx="6"/><text class="t" x="700" y="315" text-anchor="middle">DC distribution panel</text>
+  <!-- new -->
+  <path class="w nu pos" d="M448 370 H480"/><rect class="fz" x="480" y="358" width="80" height="24" rx="4"/><text class="k" x="520" y="375" text-anchor="middle">F1 30A</text><path class="w nu pos" d="M560 370 H600"/><rect class="bxn" x="600" y="352" width="200" height="36" rx="6"/><text class="t" x="700" y="375" text-anchor="middle">NEW Orion-Tr 12/12-18</text>
+  <path class="w nu pos" d="M800 370 H840"/><rect class="bxn" x="840" y="352" width="140" height="36" rx="6"/><text class="t" x="910" y="375" text-anchor="middle">F2 → pin 2 tap</text>
+  <path class="w nu en" d="M448 420 H480"/><rect class="fz" x="480" y="408" width="80" height="24" rx="4"/><text class="k" x="520" y="425" text-anchor="middle">F3 3A</text><path class="w nu en" d="M560 420 H600"/><rect class="bxn" x="600" y="402" width="200" height="36" rx="6"/><text class="t" x="700" y="425" text-anchor="middle">SW1 → K1 87a → H pin</text>
+  <path class="w nu en" d="M700 402 V388"/>
+</svg>
+</div>
+<figcaption>Simplified and redrawn from Northern Lite's 600–900 Ah option block diagram (S-S-ELEC-0002-04, Rev 04). Dashed blocks are factory; orange blocks are new. Both new taps come off the + bus after the disconnect, so turning off the disconnect shuts everything down.</figcaption>
+</figure>
+<p class="src">Source: <a href="https://northern-lite.com/wp-content/uploads/2026/09/S-S-ELEC-0002-04.pdf">Northern Lite 600–900 Ah option block diagram</a> and <a href="https://northern-lite.com/wp-content/uploads/2026/06/Dealer-Installation-Instructions-DCDC-Charger-Cord-Set-2.pdf">DC-DC charger cord set instructions</a>.</p>
+</section>
+
+<section class="band">
+<h2>How it behaves</h2>
+<div class="scroll">
+<table class="stack">
+<thead><tr><th>Situation</th><th>Pin 3</th><th>Relay K1</th><th>New charger</th><th>Factory charger</th></tr></thead>
+<tbody>
+<tr><td><b>Parked, camper on truck</b></td><td>0V</td><td>Relaxed, 87a closed</td><td>On: lithium → truck batteries</td><td>Off</td></tr>
+<tr><td><b>Engine running</b></td><td>12V</td><td>Energized, 87a open</td><td>Off</td><td>On: truck → lithium</td></tr>
+<tr><td><b>Camper off the truck</b></td><td>Open</td><td>Relaxed, 87a closed</td><td>Off, because SW1 is off</td><td>Off</td></tr>
+</tbody>
+</table>
+</div>
+</section>
+
+<section class="band" id="parts">
+<h2>Parts list</h2>
+<div class="scroll">
+<table class="stack">
+<thead><tr><th>Ref</th><th>Part</th><th>Brand / part no.</th><th>Qty</th><th>Where it goes</th></tr></thead>
+<tbody>
+<tr><td><b>—</b></td><td>Orion-Tr Smart 12/12-18A (220W), isolated DC-DC charger</td><td class="nw">Victron ORI121222120</td><td>1</td><td>Near the factory charger, terminals facing down</td></tr>
+<tr><td><b>F1, F2, F3</b></td><td>In-line ATO/ATC fuse holder, 12 AWG pigtails, 30A max</td><td class="nw">Blue Sea 5064</td><td>3</td><td>F1 at the + bus, F2 at node A, F3 at the + bus. Use Blue Sea 5065 for the waterproof version.</td></tr>
+<tr><td><b>F1, F2</b></td><td>30A ATC blade fuse, 32V</td><td class="nw">Bussmann ATC-30</td><td>2 + spares</td><td>Charger input and output</td></tr>
+<tr><td><b>F3</b></td><td>3A ATC blade fuse, 32V</td><td class="nw">Bussmann ATC-3</td><td>1 + spare</td><td>Feed for the H pin signal</td></tr>
+<tr><td><b>SW1</b></td><td>WeatherDeck toggle switch, SPST ON-OFF, 15A at 12V DC</td><td class="nw">Blue Sea 4150</td><td>1</td><td>Inside the camper, somewhere you can reach. Optional boot: Blue Sea 4138.</td></tr>
+<tr><td><b>Node A</b></td><td>PowerPost, 5/16"-18 stud</td><td class="nw">Blue Sea 2002</td><td>1</td><td>Joins the cut pin 2 6 AWG positive and the F2 lead</td></tr>
+<tr><td><b>K1</b></td><td>ISO mini relay, Form C (SPDT), 12V coil, NO 40A / NC 30A, diode, bracket</td><td class="nw">Littelfuse RC-400112-DN</td><td>1</td><td>Near the Orion. Blue Sea and Bussmann don't sell a stand-alone relay like this.</td></tr>
+<tr><td><b>—</b></td><td>6 AWG ring lugs, 5/16" stud</td><td>Any tinned copper</td><td>2</td><td>Both ends of the cut 6 AWG at node A</td></tr>
+<tr><td><b>—</b></td><td>12 AWG ring lugs, 5/16" stud</td><td>Any tinned copper</td><td>1</td><td>F2 lead onto node A</td></tr>
+<tr><td><b>—</b></td><td>12 AWG ring lugs, sized to the + bus and − bus studs</td><td>Any tinned copper</td><td>3–4</td><td>F1 and F3 onto the + bus, Orion − onto the − bus</td></tr>
+<tr><td><b>—</b></td><td>0.25" insulated female quick-disconnects, 18–22 AWG</td><td>Any</td><td>6</td><td>K1 (86, 85, 30, 87a) and SW1 (2)</td></tr>
+<tr><td><b>—</b></td><td>Step-down butt splice, 12 to 18 AWG, heat-shrink</td><td>Any</td><td>2</td><td>F3 holder pigtails to the 18 AWG signal wire</td></tr>
+<tr><td><b>Node B</b></td><td>Heat-shrink butt splice that takes two wires in on one side</td><td>Any</td><td>1</td><td>Taps K1's coil feed off the pin 3 ignition wire</td></tr>
+<tr><td><b>—</b></td><td>12 AWG tinned marine wire, red</td><td>Any tinned</td><td>~10 ft</td><td>F1 and F2 runs</td></tr>
+<tr><td><b>—</b></td><td>12 AWG tinned marine wire, black</td><td>Any tinned</td><td>~5 ft</td><td>Orion input − and output − to the − bus</td></tr>
+<tr><td><b>—</b></td><td>18 AWG tinned marine wire, two colours</td><td>Any tinned</td><td>~15 ft</td><td>F3, SW1, K1, H pin, coil feed and coil ground</td></tr>
+<tr><td><b>—</b></td><td>Split loom, cable ties and adhesive mounts</td><td>Any</td><td>—</td><td>Securing the new runs</td></tr>
+</tbody>
+</table>
+</div>
+<p style="color:var(--mut);font-size:14px">The Orion pulls a little over 20A from the lithium bank at its full 18A output. 12 AWG with 30A fuses covers that with margin, but keep the runs short. If the + bus has no free stud, or it uses set-screw cable ports, land F1 and F3 on a Blue Sea 2002 PowerPost fed from the bus instead.</p>
+</section>
+
+<style>
+ol.steps{padding-left:1.4em;max-width:78ch}ol.steps li{margin-bottom:10px}
+.warn{border-left:4px solid var(--en);background:var(--new);padding:14px 18px;border-radius:0 8px 8px 0;max-width:78ch}
+.warn p{margin:.3em 0}
+</style>
+<section class="band">
+<h2>Install order</h2>
+<ol class="steps">
+  <li><b>Make it safe.</b> Turn off the lithium bank's main disconnect and unplug the Marinco cord.</li>
+  <li><b>Check the truck side.</b> With the truck off, the cord's pin 2 should read battery voltage (about 12.5V or more) against pin 1, and pin 3 should read 0V. If pin 2 reads 0V, the feed isn't a direct, always-hot battery feed, and this plan won't work until it is.</li>
+  <li><b>Mount the Orion</b> near the factory unit, with its terminals facing down. Leave air space around it.</li>
+  <li><b>Set it up in VictronConnect</b> before you connect the output. Use the settings table above: charger mode, AGM, engine shutdown detection off, and your input lock-out values.</li>
+  <li><b>Wire the power side:</b> F1 from the lithium positive bus to the Orion's input +. Then the Orion's output + through F2 to node A on the pin 2 line. Then run <i>both</i> the input − and the output − to the camper negative bus, since the Orion is isolated.</li>
+  <li><b>Wire the relay:</b> 86 to node B (pin 3), 85 to ground, 30 through SW1 and F3 to the lithium positive bus, and 87a to the Orion's H pin. Remove the factory wire bridge between L and H, and leave 87 and L unused.</li>
+  <li><b>Test parked:</b> plug in, turn on the lithium bank and SW1, leave the truck off. The new charger runs, and the truck battery voltage climbs toward 13.6–14.4V. <b>The factory charger's blue light must stay off.</b></li>
+  <li><b>Test running:</b> start the truck. K1 clicks, the new charger shuts off, and the factory charger comes on.</li>
+  <li><b>Test unplugged:</b> turn SW1 off and unplug. The camper's pin 2 should read 0V.</li>
+</ol>
+</section>
+
+<section class="band">
+<div class="warn">
+  <p><b>The factory 40A Dometic only switches on from 12V on its I1 input</b>, which comes from pin 3, so it shouldn't wake up from the Orion's voltage on pin 2. The parked test confirms it: if the factory charger's blue light comes on anyway, stop and trace pin 3 before leaving the system on.</p>
+  <p><b>The input lock-out protects the lithium bank.</b> Check in VictronConnect that the Orion stops at your lock-out voltage. For long storage without sun, turn SW1 off anyway.</p>
+  <p><b>Turn SW1 off before you take the camper off the truck.</b></p>
+</div>
+</section>
+
+</body>
+</html>
